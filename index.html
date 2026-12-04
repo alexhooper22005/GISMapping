@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple starting point for a GIS mapping emergency response assignment."
+    />
+    <title>GIS Mapping</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="GIS Mapping home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>GIS Mapping</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#scenarios">Scenarios</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <h1>See the situation.<br /><em>Respond with clarity.</em></h1>
+          <p class="hero-text">
+            A simple workspace for exploring how GIS mapping can support a basic
+            911 response scenario.
+          </p>
+          <a class="button" href="#map">Open map preview <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note" aria-label="Project status">
+          <span class="status-dot"></span>
+          <span>Project foundation</span>
+          <strong>Ready for mapping</strong>
+        </div>
+      </section>
+
+      <section class="workspace" id="map" aria-labelledby="map-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h2 id="map-heading">Map preview</h2>
+          </div>
+          <span class="badge">GIS layer coming soon</span>
+        </div>
+
+        <div class="map-card">
+          <div id="map-canvas" aria-label="Interactive incident map"></div>
+          <div class="map-overlay">
+            <span class="pin-key" aria-hidden="true"></span>
+            <span id="map-coordinates">Click the map to place an incident marker</span>
+          </div>
+        </div>
+
+        <div class="incident-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Incident details</p>
+              <h2>Start a scenario</h2>
+            </div>
+            <p class="section-intro">Enter a few details to create a practice incident.</p>
+          </div>
+          <form id="incident-form" novalidate>
+            <div class="form-grid">
+              <label>
+                Incident type
+                <select name="type" required>
+                  <option value="">Choose a type</option>
+                  <option>Medical</option>
+                  <option>Fire</option>
+                  <option>Traffic collision</option>
+                  <option>Public safety</option>
+                </select>
+                <small class="field-error" data-error-for="type"></small>
+              </label>
+              <label>
+                Priority
+                <select name="priority" required>
+                  <option value="">Choose priority</option>
+                  <option>Low</option>
+                  <option>Medium</option>
+                  <option>High</option>
+                </select>
+                <small class="field-error" data-error-for="priority"></small>
+              </label>
+              <label class="full-width">
+                Location
+                <input name="location" type="text" placeholder="Example: 120 Main Street" required />
+                <small class="field-error" data-error-for="location"></small>
+              </label>
+              <label class="full-width">
+                Description
+                <textarea name="description" rows="4" placeholder="Describe what is happening" required></textarea>
+                <small class="field-error" data-error-for="description"></small>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="button" type="submit">Create incident <span aria-hidden="true">→</span></button>
+              <p id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+          <article id="incident-result" class="incident-result" aria-live="polite">
+            <div class="result-heading">
+              <div>
+                <p class="eyebrow">Current incident</p>
+                <h3>Incident ready for review</h3>
+              </div>
+              <span id="result-priority" class="priority-pill"></span>
+            </div>
+            <p class="empty-result">No incident created yet.</p>
+            <dl class="result-details" hidden>
+              <div><dt>Type</dt><dd id="result-type"></dd></div>
+              <div><dt>Location</dt><dd id="result-location"></dd></div>
+              <div class="result-description"><dt>Description</dt><dd id="result-description"></dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="scenarios" id="scenarios" aria-labelledby="scenarios-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Next steps</p>
+            <h2 id="scenarios-heading">Build the scenario</h2>
+          </div>
+          <p class="section-intro">Start with the basics, then layer in real map data.</p>
+        </div>
+        <div class="scenario-grid">
+          <article class="scenario-card">
+            <span class="card-number">01</span>
+            <h3>Choose a location</h3>
+            <p>Place an incident marker on the map and identify the surrounding area.</p>
+          </article>
+          <article class="scenario-card">
+            <span class="card-number">02</span>
+            <h3>Describe the call</h3>
+            <p>Record the basic details an emergency dispatcher would need to know.</p>
+          </article>
+          <article class="scenario-card">
+            <span class="card-number">03</span>
+            <h3>Plan a response</h3>
+            <p>Use map layers to consider routes, resources, and response time.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>GIS Mapping</span>
+      <span>Foundation v0.1</span>
+    </footer>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""></script>
+    <script src="src/services/validateIncident.js"></script>
+    <script src="src/ui/incidentPopup.js"></script>
+    <script src="src/ui/map.js"></script>
+    <script src="src/ui/incidentForm.js"></script>
+  </body>
+</html>
